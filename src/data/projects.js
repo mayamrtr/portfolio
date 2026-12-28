@@ -29,7 +29,7 @@ import pastaSpaghetti from '../assets/screens/pasta-spaghetti.webp';
 import pastaKitchen from '../assets/screens/pasta-kitchen.webp';
 import pastaForm from '../assets/screens/pasta-form.webp';
 
-import snackBackdrop from '../assets/backdrops/snack-safari.webp';
+import snackBackdrop from '../assets/backdrops/snack-safari.svg';
 import snackArt from '../assets/art/snack-safari.webp';
 import ant1 from '../assets/art/ant-1.svg';
 import ant2 from '../assets/art/ant-2.svg';
