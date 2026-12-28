@@ -144,7 +144,7 @@ const numbers = {
 		display: flex;
 		flex-direction: column;
 		align-items: flex-start;
-		gap: calc(80 * var(--px));
+		gap: calc(60 * var(--px));
 	}
 
 	/* Everything except the backdrop sits on top of it */
@@ -154,15 +154,16 @@ const numbers = {
 
 	h1 {
 		color: var(--title-color);
-		font: 700 calc(var(--title-size) * var(--px)) / 0.9 var(--serif);
+		font: 700 calc(var(--title-size) * var(--title-scale) * var(--px)) / 0.9 var(--serif);
 		letter-spacing: -0.07em;
 		white-space: pre-line;
 	}
 
 	.subtitle {
 		color: var(--subtitle-color);
-		font: 700 max(1.4rem, 50 * var(--px)) / 1.1 var(--serif);
+		font: 700 var(--text-subtitle) / 1.2 var(--serif);
 		letter-spacing: -0.03em;
+		text-wrap: balance;
 	}
 
 	.info {
@@ -175,19 +176,20 @@ const numbers = {
 		flex: none;
 		display: flex;
 		flex-direction: column;
-		gap: calc(26 * var(--px));
+		gap: calc(20 * var(--px));
 		width: calc(534 * var(--px));
 	}
 
 	dl {
 		display: flex;
 		flex-direction: column;
-		gap: calc(24 * var(--px));
-		padding: calc(30 * var(--px)) calc(52 * var(--px));
+		gap: calc(18 * var(--px));
+		margin-top: calc(10 * var(--px));
+		padding: calc(30 * var(--px)) calc(36 * var(--px));
 		border-radius: calc(30 * var(--px));
 		background: var(--marine);
 		color: var(--frost);
-		font-size: max(1rem, 20 * var(--px));
+		font-size: var(--text-facts);
 	}
 
 	dt {
@@ -338,7 +340,7 @@ const numbers = {
 		}
 
 		h1 {
-			font-size: min(18vw, 150px);
+			font-size: calc(min(18vw, 150px) * var(--title-scale));
 		}
 
 		.info {

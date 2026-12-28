@@ -227,8 +227,8 @@ export const projects = [
 			spaceBottom: 400,
 			spaceAroundCards: [85, 130],
 			decorations: [
-				{ src: ant1, x: 770, top: 617, width: 111 },
-				{ src: ant2, x: 235, top: 716, width: 111 },
+				{ src: ant1, x: 610, top: 565, width: 90 },
+				{ src: ant2, x: 200, top: 645, width: 90 },
 			],
 			pictures: [
 				[{ src: snackChef, width: 1300, height: 814, alt: 'Page about the chef, with a bug on a leaf' }],

@@ -7,7 +7,7 @@ import { email, linkedin, internship } from '../data/contact.js';
 <footer class="contact">
 	<Title class="contact-title" first="Got room for" second="an intern?" offset={0.75} />
 	<p class="text">{internship}</p>
-	<a class="button button-small" href={`mailto:${email}`}>Send me an email</a>
+	<a class="button" href={`mailto:${email}`}>Send me an email</a>
 
 	<div class="links">
 		<a href={`mailto:${email}`}>{email}</a>
@@ -19,19 +19,19 @@ import { email, linkedin, internship } from '../data/contact.js';
 <style>
 	.contact {
 		position: relative;
-		padding: calc(120 * var(--px)) var(--gutter);
+		padding: calc(100 * var(--px)) var(--gutter);
 		border-radius: calc(60 * var(--px)) calc(60 * var(--px)) 0 0;
 		background: var(--pink);
 	}
 
 	.contact-title {
-		font-size: calc(200 * var(--px));
+		font-size: calc(200 * var(--title-scale) * var(--px));
 	}
 
 	.text {
-		max-width: calc(820 * var(--px));
-		margin: calc(54 * var(--px)) 0 calc(44 * var(--px));
-		font-size: max(1rem, 26 * var(--px));
+		max-width: calc(600 * var(--px));
+		margin: calc(40 * var(--px)) 0 calc(30 * var(--px));
+		font-size: var(--text-body);
 		font-weight: 700;
 	}
 
@@ -39,8 +39,8 @@ import { email, linkedin, internship } from '../data/contact.js';
 		display: flex;
 		justify-content: space-between;
 		gap: 12px 40px;
-		padding-top: calc(114 * var(--px));
-		font-size: max(1rem, 20 * var(--px));
+		padding-top: calc(90 * var(--px));
+		font-size: var(--text-facts);
 	}
 
 	.links a {
@@ -58,7 +58,7 @@ import { email, linkedin, internship } from '../data/contact.js';
 
 	@media (max-width: 900px) {
 		.contact-title {
-			font-size: min(16vw, 110px);
+			font-size: calc(min(16vw, 110px) * var(--title-scale));
 		}
 
 		.text {
@@ -72,7 +72,7 @@ import { email, linkedin, internship } from '../data/contact.js';
 
 		.links a {
 			width: fit-content;
-			padding: 6px 0;
+			padding: 11px 0;
 		}
 	}
 </style>

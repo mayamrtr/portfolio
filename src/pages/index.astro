@@ -71,13 +71,13 @@ const webTools = ['HTML5', 'CSS', 'JavaScript', 'PHP', 'Astro/Vite'];
 <style>
 	/* ---------- Hero ---------- */
 	.hero {
-		padding: calc(114 * var(--px)) var(--gutter) calc(280 * var(--px));
+		padding: calc(134 * var(--px)) var(--gutter) calc(260 * var(--px));
 	}
 
 	.name {
 		/* The letters take over the colours of the glow behind them */
 		mix-blend-mode: luminosity;
-		font-size: calc(400 * var(--px));
+		font-size: calc(400 * var(--title-scale) * var(--px));
 		line-height: 0.8375;
 		letter-spacing: -0.09em;
 	}
@@ -87,9 +87,9 @@ const webTools = ['HTML5', 'CSS', 'JavaScript', 'PHP', 'Astro/Vite'];
 	}
 
 	.hero p {
-		font-size: max(1rem, 30 * var(--px));
+		font-size: clamp(1.05rem, 20 * var(--px), 1.5rem);
 		font-weight: 300;
-		letter-spacing: -0.09em;
+		letter-spacing: -0.05em;
 	}
 
 	.actions {
@@ -132,7 +132,7 @@ const webTools = ['HTML5', 'CSS', 'JavaScript', 'PHP', 'Astro/Vite'];
 
 	.kicker {
 		margin-bottom: calc(10 * var(--px));
-		font-size: max(1.2rem, 32 * var(--px));
+		font-size: var(--text-label);
 		font-weight: 700;
 	}
 
@@ -141,7 +141,7 @@ const webTools = ['HTML5', 'CSS', 'JavaScript', 'PHP', 'Astro/Vite'];
 	}
 
 	.section-title {
-		font-size: calc(210 * var(--px));
+		font-size: calc(210 * var(--title-scale) * var(--px));
 	}
 
 	/* ---------- About ---------- */
@@ -155,7 +155,8 @@ const webTools = ['HTML5', 'CSS', 'JavaScript', 'PHP', 'Astro/Vite'];
 
 	.glow {
 		position: absolute;
-		inset: 0;
+		/* Runs on behind the round corners of the pink contact block */
+		inset: 0 0 calc(-60 * var(--px));
 		overflow: hidden;
 	}
 
@@ -183,8 +184,8 @@ const webTools = ['HTML5', 'CSS', 'JavaScript', 'PHP', 'Astro/Vite'];
 	}
 
 	.about-text > p {
-		max-width: calc(560 * var(--px));
-		font-size: max(1rem, 26 * var(--px));
+		max-width: calc(540 * var(--px));
+		font-size: var(--text-body);
 	}
 
 	.pills {
@@ -194,24 +195,24 @@ const webTools = ['HTML5', 'CSS', 'JavaScript', 'PHP', 'Astro/Vite'];
 	}
 
 	.about-text > .pills {
-		margin: calc(36 * var(--px)) 0;
+		margin: calc(28 * var(--px)) 0;
 	}
 
 	.pill,
 	.group {
 		border: 2px solid var(--marine);
-		font-size: max(0.9rem, 18 * var(--px));
+		font-size: var(--text-small);
 		font-weight: 700;
 		letter-spacing: 0;
 	}
 
 	.pill {
-		padding: calc(10 * var(--px)) calc(22 * var(--px));
+		padding: calc(7 * var(--px)) calc(16 * var(--px));
 		border-radius: 100px;
 	}
 
 	.group {
-		width: calc(476 * var(--px));
+		width: calc(400 * var(--px));
 		padding: calc(12 * var(--px)) calc(22 * var(--px)) calc(10 * var(--px));
 		border-radius: calc(30 * var(--px));
 		text-align: center;
@@ -228,7 +229,7 @@ const webTools = ['HTML5', 'CSS', 'JavaScript', 'PHP', 'Astro/Vite'];
 		}
 
 		.name {
-			font-size: min(27vw, 240px);
+			font-size: min(25vw, 220px);
 		}
 
 		.hero p {
@@ -258,7 +259,7 @@ const webTools = ['HTML5', 'CSS', 'JavaScript', 'PHP', 'Astro/Vite'];
 		}
 
 		.section-title {
-			font-size: min(28vw, 200px);
+			font-size: calc(min(28vw, 200px) * var(--title-scale));
 		}
 
 		.work :global(.strip:last-child) {

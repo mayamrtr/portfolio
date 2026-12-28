@@ -14,7 +14,7 @@ const [first, second] = project.title;
 
 <style>
 	.card {
-		--unit: var(--px);
+		--unit: calc(0.8 * var(--px));
 		position: relative;
 		display: block;
 		width: calc(468 * var(--unit));
@@ -48,7 +48,7 @@ const [first, second] = project.title;
 
 	.label {
 		color: var(--pink);
-		font: 700 max(1.2rem, calc(28 * var(--unit))) / 1.45 var(--mono);
+		font: 700 var(--text-label) / 1.45 var(--mono);
 		letter-spacing: -0.04em;
 	}
 
@@ -67,7 +67,7 @@ const [first, second] = project.title;
 	@media (max-width: 900px) {
 		/* The card fills the column: 468 units fit exactly in it */
 		.card {
-			--unit: min((100vw - 2 * var(--gutter)) / 468, 1px);
+			--unit: min((100vw - 2 * var(--gutter)) / 468, 0.8px);
 		}
 	}
 </style>

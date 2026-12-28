@@ -102,16 +102,16 @@ const numbers = {
 	.text {
 		position: absolute;
 		left: calc(var(--text-x) / 1440 * 100%);
-		top: calc(var(--text-y) * var(--px));
+		top: calc((var(--text-y) + 45) * var(--px));
 		display: flex;
 		flex-direction: column;
 		align-items: flex-start;
-		gap: calc(22 * var(--px));
-		font-size: max(1rem, 26 * var(--px));
+		gap: calc(18 * var(--px));
 	}
 
 	.text p {
-		max-width: calc(540 * var(--px));
+		text-wrap: balance;
+		max-width: calc(480 * var(--px));
 	}
 
 	h3 {
@@ -122,7 +122,7 @@ const numbers = {
 	.strip-title {
 		display: block;
 		color: var(--title-color);
-		font-size: calc(var(--title-size) * var(--px));
+		font-size: calc(var(--title-size) * var(--title-scale) * var(--px));
 	}
 
 	.strip-title :global(.second) {
@@ -139,17 +139,16 @@ const numbers = {
 		content: '';
 		position: absolute;
 		z-index: 2;
-		inset: calc(var(--text-y) * -1 * var(--px)) -100vw -100vh;
+		inset: -200vh -100vw;
 	}
 
 	.label {
 		color: var(--label-color);
-		font-size: max(1rem, 20 * var(--px));
+		font-size: var(--text-small);
 		font-weight: 700;
 	}
 
 	.text .button {
-		font-size: max(1rem, 25 * var(--px));
 		font-weight: 400;
 	}
 
@@ -200,7 +199,7 @@ const numbers = {
 		}
 
 		.strip-title {
-			font-size: calc(min(21vw, 150px) * var(--title-size) / 170);
+			font-size: calc(min(21vw, 150px) * var(--title-scale) * var(--title-size) / 170);
 		}
 
 		a::after {

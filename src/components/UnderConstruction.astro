@@ -18,10 +18,10 @@ import { link } from '../utils/link.js';
 	}
 
 	h1 {
-		max-width: calc(894 * var(--px));
+		max-width: calc(894 * var(--title-scale) * var(--px));
 		/* The letters take over the colours of the glow behind them */
 		mix-blend-mode: luminosity;
-		font: italic 300 calc(180 * var(--px)) / 0.86 var(--serif);
+		font: italic 300 calc(180 * var(--title-scale) * var(--px)) / 0.86 var(--serif);
 		letter-spacing: -0.07em;
 	}
 
@@ -33,7 +33,7 @@ import { link } from '../utils/link.js';
 
 		h1 {
 			max-width: none;
-			font-size: min(16vw, 120px);
+			font-size: calc(min(16vw, 120px) * var(--title-scale));
 		}
 	}
 </style>

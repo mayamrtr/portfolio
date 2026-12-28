@@ -24,7 +24,7 @@ import { email } from '../data/contact.js';
 					I'm looking for a UI/UX and visual design internship from February to June 2028, anywhere in the world. Does your
 					company take interns, or do you know one that does? Send me an email!
 				</p>
-				<a class="button button-small" href={`mailto:${email}`}>Send me an email</a>
+				<a class="button" href={`mailto:${email}`}>Send me an email</a>
 			</div>
 		</div>
 	</div>
@@ -64,8 +64,8 @@ import { email } from '../data/contact.js';
 	.intern {
 		position: relative;
 		z-index: 1;
-		width: calc(504 * var(--px));
-		height: calc(91 * var(--px));
+		width: calc(400 * var(--px));
+		height: calc(72 * var(--px));
 	}
 
 	.card {
@@ -81,16 +81,16 @@ import { email } from '../data/contact.js';
 	button {
 		display: flex;
 		align-items: center;
-		gap: calc(39 * var(--px));
+		gap: calc(24 * var(--px));
 		width: 100%;
-		min-height: calc(91 * var(--px));
-		padding: calc(15 * var(--px)) calc(30 * var(--px));
+		min-height: calc(72 * var(--px));
+		padding: calc(10 * var(--px)) calc(24 * var(--px));
 		border: 0;
 		border-radius: inherit;
 		background: none;
 		color: inherit;
 		font: inherit;
-		font-size: max(0.9rem, 25 * var(--px));
+		font-size: var(--text-button);
 		line-height: 1.25;
 		text-align: left;
 		letter-spacing: 0;
@@ -99,8 +99,8 @@ import { email } from '../data/contact.js';
 
 	.dot {
 		flex: none;
-		width: calc(15 * var(--px));
-		height: calc(15 * var(--px));
+		width: calc(12 * var(--px));
+		height: calc(12 * var(--px));
 		border-radius: 50%;
 		background: var(--marine);
 	}
@@ -115,7 +115,7 @@ import { email } from '../data/contact.js';
 		align-items: center;
 		gap: calc(12 * var(--px));
 		color: #fff;
-		font-size: max(0.875rem, 20 * var(--px));
+		font-size: var(--text-small);
 	}
 
 	/* From 0fr to 1fr: the height grows smoothly to fit the text */
@@ -135,12 +135,12 @@ import { email } from '../data/contact.js';
 
 	.more > div {
 		overflow: hidden;
-		padding: 0 calc(30 * var(--px));
+		padding: 0 calc(24 * var(--px));
 	}
 
 	.more p {
 		color: var(--marine-dark);
-		font-size: max(1rem, 18 * var(--px));
+		font-size: var(--text-facts);
 	}
 
 	.more .button {
@@ -166,11 +166,7 @@ import { email } from '../data/contact.js';
 			gap: 12px;
 			min-height: 72px;
 			padding: 12px 16px;
-			font-size: clamp(0.9rem, 4.2vw, 1.15rem);
-		}
-
-		.place {
-			font-size: 0.9rem;
+			font-size: min(1rem, 4.4vw);
 		}
 
 		.dot {

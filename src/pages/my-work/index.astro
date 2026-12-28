@@ -26,12 +26,12 @@ import { projects } from '../../data/projects.js';
 	header p {
 		margin-bottom: calc(10 * var(--px));
 		color: var(--pink);
-		font-size: max(1.2rem, 40 * var(--px));
+		font-size: var(--text-label);
 		font-weight: 700;
 	}
 
 	.page-title {
-		font-size: calc(300 * var(--px));
+		font-size: calc(300 * var(--title-scale) * var(--px));
 	}
 
 	@media (max-width: 900px) {
@@ -40,7 +40,7 @@ import { projects } from '../../data/projects.js';
 		}
 
 		.page-title {
-			font-size: min(32vw, 230px);
+			font-size: calc(min(32vw, 230px) * var(--title-scale));
 		}
 
 		:global(article.strip:last-child) {
