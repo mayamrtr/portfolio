@@ -1,0 +1,78 @@
+---
+// The pink block at the bottom of every page.
+import Title from './Title.astro';
+import { email, linkedin, internship } from '../data/contact.js';
+---
+
+<footer class="contact">
+	<Title class="contact-title" first="Got room for" second="an intern?" offset={0.75} />
+	<p class="text">{internship}</p>
+	<a class="button button-small" href={`mailto:${email}`}>Send me an email</a>
+
+	<div class="links">
+		<a href={`mailto:${email}`}>{email}</a>
+		<a href={linkedin}>LinkedIn</a>
+		<p>Designed and built by Maya Mortier</p>
+	</div>
+</footer>
+
+<style>
+	.contact {
+		position: relative;
+		padding: calc(120 * var(--px)) var(--gutter);
+		border-radius: calc(60 * var(--px)) calc(60 * var(--px)) 0 0;
+		background: var(--pink);
+	}
+
+	.contact-title {
+		font-size: calc(200 * var(--px));
+	}
+
+	.text {
+		max-width: calc(820 * var(--px));
+		margin: calc(54 * var(--px)) 0 calc(44 * var(--px));
+		font-size: max(1rem, 26 * var(--px));
+		font-weight: 700;
+	}
+
+	.links {
+		display: flex;
+		justify-content: space-between;
+		gap: 12px 40px;
+		padding-top: calc(114 * var(--px));
+		font-size: max(1rem, 20 * var(--px));
+	}
+
+	.links a {
+		font-weight: 700;
+	}
+
+	.links a:hover {
+		color: var(--frost);
+	}
+
+	/* Blue text turns invisible on the see-through hover, so keep it light here */
+	.button:hover {
+		background: rgb(0 29 57 / 0.85);
+	}
+
+	@media (max-width: 900px) {
+		.contact-title {
+			font-size: min(16vw, 110px);
+		}
+
+		.text {
+			max-width: 34em;
+		}
+
+		.links {
+			flex-direction: column;
+			padding-top: 64px;
+		}
+
+		.links a {
+			width: fit-content;
+			padding: 6px 0;
+		}
+	}
+</style>

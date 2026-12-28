@@ -1,0 +1,229 @@
+---
+// One full-width project: backdrop, artwork, title and a button.
+// The whole strip is clickable, because the link in the title is stretched over it.
+import Title from './Title.astro';
+import { link } from '../utils/link.js';
+
+const { project, closed = false, ...changes } = Astro.props;
+// The homepage changes a few numbers, for example `height`
+const strip = { ...project.strip, ...changes };
+const backdrop = strip.backdrop ?? project.backdrop;
+const { titleSize = 170, boldSize = titleSize } = strip;
+
+const numbers = {
+	'--height': strip.height,
+	'--overlap': strip.overlap,
+	'--text-x': strip.text.x,
+	'--text-y': strip.text.y,
+	'--art-x': strip.art.x,
+	'--art-y': strip.art.y,
+	'--art-width': strip.art.width,
+	'--title-size': titleSize,
+	'--bold-scale': boldSize / titleSize,
+	'--title-color': project.titleColor ?? 'var(--frost)',
+	'--text-color': project.textColor ?? 'var(--frost)',
+	'--label-color': project.textColor ?? 'var(--bee)',
+};
+---
+
+<article class="strip" style={numbers}>
+	<div class="backdrop">
+		<img src={backdrop.src} width={backdrop.width} height={backdrop.height} alt="" loading="lazy" />
+	</div>
+	{
+		/* `closed`: also show the bottom edge of the backdrop */
+		closed && (
+			<div class="backdrop backdrop-bottom">
+				<img src={backdrop.src} width={backdrop.width} height={backdrop.height} alt="" loading="lazy" />
+			</div>
+		)
+	}
+	{strip.ground && <img class="ground" src={strip.ground.src} width={strip.ground.width} height={strip.ground.height} alt="" loading="lazy" />}
+
+	<div class="text">
+		<h3>
+			<a href={link(`my-work/${project.slug}/`)}>
+				<Title as="span" class="strip-title" first={project.title[0]} second={project.title[1]} offset={strip.titleOffset} />
+			</a>
+		</h3>
+		<p>{project.summary}</p>
+		<p class="label">{project.kind}</p>
+		<span class="button" aria-hidden="true">See the project</span>
+	</div>
+
+	<img class="art" src={project.art.src} width={project.art.width} height={project.art.height} alt="" loading="lazy" />
+</article>
+
+<style>
+	.strip {
+		position: relative;
+		isolation: isolate; /* keeps the z-index numbers below inside this strip */
+		overflow: hidden;
+		height: calc(var(--height) * var(--px));
+		margin-bottom: calc(var(--overlap) * -1 * var(--px));
+		color: var(--text-color);
+	}
+
+	.backdrop {
+		position: absolute;
+		z-index: -1;
+		inset: 0;
+		overflow: hidden;
+	}
+
+	.backdrop img {
+		width: 100%;
+		height: auto;
+	}
+
+	/* Two halves: the top one shows the top edge, this one the bottom edge */
+	.backdrop:has(+ .backdrop-bottom) {
+		bottom: 50%;
+	}
+
+	.backdrop-bottom {
+		top: 50%;
+	}
+
+	.backdrop-bottom img {
+		position: absolute;
+		bottom: 0;
+	}
+
+	.ground {
+		position: absolute;
+		z-index: -1;
+		bottom: 0;
+		left: 0;
+		width: 100%;
+		height: auto;
+	}
+
+	.text {
+		position: absolute;
+		left: calc(var(--text-x) / 1440 * 100%);
+		top: calc(var(--text-y) * var(--px));
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: calc(22 * var(--px));
+		font-size: max(1rem, 26 * var(--px));
+	}
+
+	.text p {
+		max-width: calc(540 * var(--px));
+	}
+
+	h3 {
+		margin-bottom: calc(14 * var(--px));
+		font: inherit;
+	}
+
+	.strip-title {
+		display: block;
+		color: var(--title-color);
+		font-size: calc(var(--title-size) * var(--px));
+	}
+
+	.strip-title :global(.second) {
+		margin-left: calc(var(--offset) / var(--bold-scale));
+		font-size: calc(1em * var(--bold-scale));
+	}
+
+	a {
+		text-decoration: none;
+	}
+
+	/* Stretches the link over the whole strip */
+	a::after {
+		content: '';
+		position: absolute;
+		z-index: 2;
+		inset: calc(var(--text-y) * -1 * var(--px)) -100vw -100vh;
+	}
+
+	.label {
+		color: var(--label-color);
+		font-size: max(1rem, 20 * var(--px));
+		font-weight: 700;
+	}
+
+	.text .button {
+		font-size: max(1rem, 25 * var(--px));
+		font-weight: 400;
+	}
+
+	.strip:hover .button {
+		background: rgb(255 174 0 / 0.2);
+		box-shadow: inset 0 0 0 2px var(--bee);
+		color: var(--text-color);
+	}
+
+	.art {
+		position: absolute;
+		left: calc(var(--art-x) / 1440 * 100%);
+		top: calc(var(--art-y) * var(--px));
+		width: calc(var(--art-width) / 1440 * 100%);
+		height: auto;
+	}
+
+	/* Phones: text first, artwork below it */
+	@media (max-width: 900px) {
+		.strip {
+			display: flex;
+			flex-direction: column;
+			gap: 32px;
+			height: auto;
+			margin-bottom: -120px;
+			padding: 120px var(--gutter) 175px;
+		}
+
+		/* Zoomed in, so the shapes of the edges stay big enough to see */
+		.backdrop img {
+			position: relative;
+			left: 50%;
+			width: 250%;
+			transform: translateX(-50%);
+		}
+
+		.backdrop-bottom img {
+			position: absolute;
+		}
+
+		.text {
+			position: static;
+			gap: 14px;
+		}
+
+		.text p {
+			max-width: 30em;
+		}
+
+		.strip-title {
+			font-size: calc(min(21vw, 150px) * var(--title-size) / 170);
+		}
+
+		a::after {
+			inset: 0;
+		}
+
+		.art {
+			position: relative;
+			left: auto;
+			top: auto;
+			align-self: center;
+			width: min(100%, 460px);
+		}
+
+		.ground {
+			left: 50%;
+			width: 170%;
+			transform: translateX(-50%);
+		}
+
+		/* Leaves room for the moon under the wall */
+		.strip:has(.ground) {
+			padding-bottom: calc(50vw + 90px);
+		}
+	}
+</style>

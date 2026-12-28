@@ -1,16 +1,307 @@
 ---
+import Layout from '../layouts/Layout.astro';
+import Title from '../components/Title.astro';
+import InternCard from '../components/InternCard.astro';
+import ProjectStrip from '../components/ProjectStrip.astro';
+import blob from '../assets/blob.webp';
+import { projects } from '../data/projects.js';
+import { link } from '../utils/link.js';
+
+// The two projects on the homepage
+const type01 = projects.find((project) => project.slug === 'type01');
+const oddOneIn = projects.find((project) => project.slug === 'odd-one-in');
+
+const tools = ['Illustrator', 'Adobe Fresco', 'Figma'];
+const webTools = ['HTML5', 'CSS', 'JavaScript', 'PHP', 'Astro/Vite'];
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Layout
+	title="Maya Mortier | UI/UX design and website development"
+	description="Portfolio of Maya Mortier, a student at Howest in Belgium who designs and builds websites. Looking for an internship from February to June 2028."
+	blob="home"
+>
+	<section class="hero on-light">
+		<Title as="h1" class="name" first="Maya" second="Mortier" offset={0.2075} />
+		<p>UI/UX Design and website development</p>
+		<div class="actions">
+			<a class="button" href={link('about/')}>Get to know me</a>
+			<InternCard />
+		</div>
+	</section>
+
+	<section class="work">
+		<div class="work-intro">
+			<div>
+				<p class="kicker">Some things I made</p>
+				<Title class="section-title" first="My" second="work" offset={0.524} />
+			</div>
+			<a class="button" href={link('my-work/')}>See all my work</a>
+		</div>
+		<ProjectStrip project={type01} height={1020} overlap={170} />
+		<ProjectStrip project={oddOneIn} height={1010} overlap={0} closed />
+	</section>
+
+	<section class="about on-light">
+		<div class="glow" aria-hidden="true">
+			<img src={blob.src} width={blob.width} height={blob.height} alt="" loading="lazy" />
+		</div>
+		<div class="about-heading">
+			<p class="kicker">The person behind the screen</p>
+			<Title class="section-title" first="About" second="me" offset={0.714} />
+		</div>
+		<div class="about-text">
+			<p>
+				I study DEVINE at Howest in Belgium. Visual design is my favourite language, I love being able to develop those ideas
+				into real websites.
+			</p>
+			<ul class="pills">
+				{tools.map((tool) => <li class="pill">{tool}</li>)}
+				<li class="group">
+					Web Development
+					<ul class="pills">
+						{webTools.map((tool) => <li class="pill">{tool}</li>)}
+					</ul>
+				</li>
+			</ul>
+			<a class="button" href={link('about/')}>Get to know me</a>
+		</div>
+	</section>
+</Layout>
+
+<style>
+	/* ---------- Hero ---------- */
+	.hero {
+		padding: calc(114 * var(--px)) var(--gutter) calc(280 * var(--px));
+	}
+
+	.name {
+		/* The letters take over the colours of the glow behind them */
+		mix-blend-mode: luminosity;
+		font-size: calc(400 * var(--px));
+		line-height: 0.8375;
+		letter-spacing: -0.09em;
+	}
+
+	.name :global(.second) {
+		margin-top: -0.0375em;
+	}
+
+	.hero p {
+		font-size: max(1rem, 30 * var(--px));
+		font-weight: 300;
+		letter-spacing: -0.09em;
+	}
+
+	.actions {
+		display: flex;
+		justify-content: space-between;
+		align-items: flex-start;
+		margin-top: calc(50 * var(--px));
+	}
+
+	/* ---------- My work ---------- */
+	.work {
+		position: relative;
+		z-index: 1;
+		overflow: hidden;
+		border-radius: calc(60 * var(--px)) calc(60 * var(--px)) 0 0;
+		color: var(--frost);
+	}
+
+	/* The dark blue stops behind the first strip, so the waves end on the light page */
+	.work::before {
+		content: '';
+		position: absolute;
+		inset: 0 0 auto;
+		height: calc(1000 * var(--px));
+		background: var(--marine);
+	}
+
+	.work-intro {
+		position: relative;
+		display: flex;
+		justify-content: space-between;
+		align-items: flex-end;
+		padding: calc(110 * var(--px)) var(--gutter) calc(36 * var(--px));
+	}
+
+	.work-intro .button {
+		margin-bottom: calc(21 * var(--px));
+		font-weight: 400;
+	}
+
+	.kicker {
+		margin-bottom: calc(10 * var(--px));
+		font-size: max(1.2rem, 32 * var(--px));
+		font-weight: 700;
+	}
+
+	.work .kicker {
+		color: var(--bee);
+	}
+
+	.section-title {
+		font-size: calc(210 * var(--px));
+	}
+
+	/* ---------- About ---------- */
+	.about {
+		position: relative;
+		display: flex;
+		justify-content: space-between;
+		margin-top: calc(-220 * var(--px));
+		padding: calc(350 * var(--px)) var(--gutter) calc(180 * var(--px));
+	}
+
+	.glow {
+		position: absolute;
+		inset: 0;
+		overflow: hidden;
+	}
+
+	.glow img {
+		position: absolute;
+		left: 50%;
+		top: calc(562 * var(--px));
+		width: calc(2027 * var(--px));
+		height: auto;
+		transform: translate(-50%, -50%) rotate(147.55deg);
+	}
+
+	.about-heading,
+	.about-text {
+		position: relative;
+	}
+
+	.about .kicker {
+		color: var(--pink);
+	}
+
+	.about-text {
+		width: calc(576 * var(--px));
+		padding-top: calc(50 * var(--px));
+	}
+
+	.about-text > p {
+		max-width: calc(560 * var(--px));
+		font-size: max(1rem, 26 * var(--px));
+	}
+
+	.pills {
+		display: flex;
+		flex-wrap: wrap;
+		gap: calc(12 * var(--px));
+	}
+
+	.about-text > .pills {
+		margin: calc(36 * var(--px)) 0;
+	}
+
+	.pill,
+	.group {
+		border: 2px solid var(--marine);
+		font-size: max(0.9rem, 18 * var(--px));
+		font-weight: 700;
+		letter-spacing: 0;
+	}
+
+	.pill {
+		padding: calc(10 * var(--px)) calc(22 * var(--px));
+		border-radius: 100px;
+	}
+
+	.group {
+		width: calc(476 * var(--px));
+		padding: calc(12 * var(--px)) calc(22 * var(--px)) calc(10 * var(--px));
+		border-radius: calc(30 * var(--px));
+		text-align: center;
+	}
+
+	.group .pills {
+		margin-top: calc(10 * var(--px));
+	}
+
+	/* ---------- Phones ---------- */
+	@media (max-width: 900px) {
+		.hero {
+			padding-block: 130px 110px;
+		}
+
+		.name {
+			font-size: min(27vw, 240px);
+		}
+
+		.hero p {
+			margin-top: 16px;
+			letter-spacing: -0.05em;
+		}
+
+		.actions {
+			flex-direction: column;
+			gap: 20px;
+			margin-top: 28px;
+		}
+
+		.work {
+			border-radius: 36px 36px 0 0;
+		}
+
+		.work::before {
+			height: 700px;
+		}
+
+		.work-intro {
+			flex-direction: column;
+			align-items: flex-start;
+			gap: 24px;
+			padding-block: 60px 30px;
+		}
+
+		.section-title {
+			font-size: min(28vw, 200px);
+		}
+
+		.work :global(.strip:last-child) {
+			margin-bottom: 0;
+		}
+
+		.about {
+			flex-direction: column;
+			gap: 24px;
+			margin-top: -160px;
+			padding-block: 230px 90px;
+		}
+
+		.about-text {
+			width: 100%;
+			max-width: 560px;
+			padding-top: 0;
+		}
+
+		.about-text > p {
+			max-width: none;
+		}
+
+		.about-text > .pills {
+			margin: 24px 0;
+		}
+
+		.pills {
+			gap: 10px;
+		}
+
+		.pill {
+			padding: 8px 16px;
+		}
+
+		.group {
+			width: 100%;
+			padding: 14px 16px;
+			border-radius: 22px;
+		}
+
+		.group .pills {
+			margin-top: 12px;
+		}
+	}
+</style>

@@ -12,6 +12,8 @@
     "astro": "astro"
   },
   "dependencies": {
+    "@fontsource/averia-serif-libre": "^6.0.0",
+    "@fontsource/overpass-mono": "^6.0.1",
     "astro": "^7.5.2"
   }
 }

@@ -1,0 +1,421 @@
+---
+// One template for all project pages. The content comes from src/data/projects.js.
+import Layout from '../../layouts/Layout.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import crater from '../../assets/art/crater.webp';
+import moonBottom from '../../assets/backdrops/moon-bottom.svg';
+import moonTop from '../../assets/backdrops/moon-top.svg';
+import { projects } from '../../data/projects.js';
+import { link } from '../../utils/link.js';
+
+// Tells Astro to make a page for every project
+export function getStaticPaths() {
+	return projects.map((project, index) => ({
+		params: { slug: project.slug },
+		props: {
+			project,
+			// After the last project comes the first one again
+			last: projects.at(index - 1),
+			next: projects[(index + 1) % projects.length],
+		},
+	}));
+}
+
+const { project, last, next } = Astro.props;
+const { page } = project;
+
+const numbers = {
+	'--start': page.start ?? 282,
+	'--backdrop-top': page.backdropTop,
+	'--space-bottom': page.spaceBottom,
+	'--title-size': page.titleSize ?? 240,
+	'--title-color': project.titleColor ?? 'var(--frost)',
+	'--subtitle-color': page.subtitleColor,
+	'--text-color': project.textColor ?? 'var(--frost)',
+	'--art-x': page.art.x,
+	'--art-y': page.art.y,
+	'--art-width': page.art.width,
+	'--cards-top': page.spaceAroundCards[0],
+	'--cards-bottom': page.spaceAroundCards[1],
+};
+---
+
+<Layout title={`${project.name} | Maya Mortier`} description={`${project.kind}. ${project.summary}`}>
+	<article class:list={['project', `project-${project.slug}`]} style={numbers}>
+		<div class="top">
+			<img class="backdrop" src={project.backdrop.src} width={project.backdrop.width} height={project.backdrop.height} alt="" />
+
+			<a class="button back" href={link('my-work/')}>← Back</a>
+			<h1>{page.heading ?? project.name}</h1>
+			<p class="subtitle">{page.subtitle}</p>
+
+			<div class="info">
+				<div class="text">
+					{page.text.map((paragraph) => <p>{paragraph}</p>)}
+					<dl>
+						<div><dt>What</dt><dd>{page.what}</dd></div>
+						<div><dt>My role</dt><dd>{page.role}</dd></div>
+						<div><dt>Made with</dt><dd>{page.madeWith}</dd></div>
+						<div><dt>When</dt><dd><strong>School Project</strong><br />{page.when}</dd></div>
+					</dl>
+				</div>
+				<div class="art">
+					<img src={project.art.src} width={project.art.width} height={project.art.height} alt="" />
+				</div>
+			</div>
+
+			{page.moonScene && <img class="moon-top" src={moonTop.src} width={moonTop.width} height={moonTop.height} alt="" />}
+			{page.moonScene && <img class="moon-scene" src={page.moonScene.src} width={page.moonScene.width} height={page.moonScene.height} alt="The earth, seen from two deckchairs on the moon" loading="lazy" />}
+		</div>
+
+		<div class:list={['pictures', { 'on-moon': page.moonScene }]}>
+			{page.moonScene && <img class="moon-bottom" src={moonBottom.src} width={moonBottom.width} height={moonBottom.height} alt="" />}
+			{page.moonScene && <img class="crater" src={crater.src} width={crater.width} height={crater.height} alt="" />}
+			{
+				page.pictures.map((row) => (
+					<div class="row">
+						{row.map((picture) => (
+							<img
+								class:list={[{ plain: picture.plain }]}
+								style={`--w: ${picture.width}; --h: ${picture.height}`}
+								src={picture.src.src}
+								width={picture.src.width}
+								height={picture.src.height}
+								alt={picture.alt}
+								loading="lazy"
+							/>
+						))}
+					</div>
+				))
+			}
+		</div>
+
+		{
+			page.decorations?.map((item) => (
+				<img
+					class:list={['decoration', { 'hide-on-phone': !item.phoneTop }]}
+					style={{
+						left: `${(item.x / 1440) * 100}%`,
+						width: `${(item.width / 1440) * 100}%`,
+						'--top': item.top,
+						'--phone-top': `${item.phoneTop}px`,
+						...(item.bottom && { top: 'auto', bottom: `calc(${item.bottom} * var(--px))` }),
+					}}
+					src={item.src.src}
+					width={item.src.width}
+					height={item.src.height}
+					alt=""
+				/>
+			))
+		}
+	</article>
+
+	<nav class="cards" aria-label="More projects" style={numbers}>
+		<ProjectCard project={last} label="Last project" />
+		<ProjectCard project={next} label="Next project" />
+	</nav>
+</Layout>
+
+<style>
+	.project {
+		position: relative;
+		overflow: hidden;
+		padding: calc(var(--start) * var(--px)) var(--gutter) calc(var(--space-bottom) * var(--px));
+		color: var(--text-color);
+	}
+
+	/* The drawing behind everything. It stretches along with the content. */
+	.backdrop {
+		position: absolute;
+		top: calc(var(--backdrop-top) * var(--px));
+		left: 0;
+		width: 100%;
+		height: calc(100% - var(--backdrop-top) * var(--px));
+	}
+
+	/* The pink steps of TYPE01 start a bit outside the screen */
+	.project-type01 .backdrop {
+		left: -4.17%;
+		width: 104.17%;
+	}
+
+	.top,
+	.pictures {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: calc(80 * var(--px));
+	}
+
+	/* Everything except the backdrop sits on top of it */
+	.top > :not(.backdrop) {
+		position: relative;
+	}
+
+	h1 {
+		color: var(--title-color);
+		font: 700 calc(var(--title-size) * var(--px)) / 0.9 var(--serif);
+		letter-spacing: -0.07em;
+		white-space: pre-line;
+	}
+
+	.subtitle {
+		color: var(--subtitle-color);
+		font: 700 max(1.4rem, 50 * var(--px)) / 1.1 var(--serif);
+		letter-spacing: -0.03em;
+	}
+
+	.info {
+		display: flex;
+		gap: calc(105 * var(--px));
+		width: 100%;
+	}
+
+	.text {
+		flex: none;
+		display: flex;
+		flex-direction: column;
+		gap: calc(26 * var(--px));
+		width: calc(534 * var(--px));
+	}
+
+	dl {
+		display: flex;
+		flex-direction: column;
+		gap: calc(24 * var(--px));
+		padding: calc(30 * var(--px)) calc(52 * var(--px));
+		border-radius: calc(30 * var(--px));
+		background: var(--marine);
+		color: var(--frost);
+		font-size: max(1rem, 20 * var(--px));
+	}
+
+	dt {
+		color: var(--bee);
+		font-weight: 700;
+	}
+
+	.art img {
+		width: calc(var(--art-width) * var(--px));
+		height: auto;
+		margin: calc(var(--art-y) * var(--px)) 0 0 calc(var(--art-x) * var(--px));
+	}
+
+	/* The long letters of TYPE01 disappear behind the first picture */
+	.project-type01 .art {
+		height: 0;
+	}
+
+	/* ---------- Pictures ---------- */
+	.pictures {
+		position: relative;
+		margin-top: calc(80 * var(--px));
+	}
+
+	.row {
+		position: relative;
+		z-index: 2;
+		display: flex;
+		gap: calc(24 * var(--px));
+		width: 100%;
+	}
+
+	/* --w and --h are the size in Figma, so every row keeps its proportions */
+	.row img {
+		flex: var(--w) 1 0;
+		min-width: 0;
+		height: auto;
+		aspect-ratio: var(--w) / var(--h);
+		object-fit: cover;
+		border-radius: calc(30 * var(--px));
+	}
+
+	.row .plain {
+		border-radius: 0;
+	}
+
+	/* ---------- The moon, only for the Great Wall page ---------- */
+	.top:has(.moon-scene) {
+		position: relative;
+		margin: calc((var(--start) - var(--backdrop-top)) * -1 * var(--px)) calc(var(--gutter) * -1) 0;
+		padding: calc((var(--start) - var(--backdrop-top)) * var(--px)) var(--gutter) 0;
+	}
+
+	.top:has(.moon-scene) .backdrop {
+		top: 0;
+		height: 100%;
+	}
+
+	/* The deckchairs hang over the edge of this part, onto the grey ground below */
+	.top .moon-scene {
+		z-index: 1;
+		width: 102%;
+		height: auto;
+		margin-bottom: -26.5%;
+	}
+
+	.top:has(.moon-scene) {
+		z-index: 1;
+	}
+
+	.on-moon {
+		/* The height of the round edge at the bottom of the moon */
+		--edge: calc(233 / 1440 * 100vw);
+		margin: 0 calc(var(--gutter) * -1) calc(var(--space-bottom) * -1 * var(--px));
+		padding: calc(80 * var(--px) + 17.5%) var(--gutter) calc(var(--space-bottom) * var(--px));
+		background: linear-gradient(#c4c3c0 0 0) no-repeat 0 0 / 100% calc(100% - var(--edge));
+	}
+
+	.top .moon-top,
+	.moon-bottom {
+		position: absolute;
+		bottom: 0;
+		left: 0;
+		width: 100%;
+		height: auto;
+	}
+
+	.top .moon-top {
+		bottom: -1px;
+	}
+
+	.crater {
+		position: absolute;
+		left: 43.6%;
+		bottom: calc(121 * var(--px));
+		width: 20.5%;
+		height: auto;
+	}
+
+	/* ---------- Loose drawings ---------- */
+	.decoration {
+		position: absolute;
+		z-index: 2;
+		top: calc(var(--top) * var(--px));
+		height: auto;
+		pointer-events: none;
+	}
+
+	/* ---------- Last and next project ---------- */
+	.cards {
+		position: relative;
+		display: flex;
+		justify-content: center;
+		gap: calc(95 * var(--px));
+		padding: calc(var(--cards-top) * var(--px)) var(--gutter) calc(var(--cards-bottom) * var(--px));
+	}
+
+	/* ---------- Phones ---------- */
+	@media (max-width: 900px) {
+		.project {
+			--start-phone: 170px;
+			padding-top: var(--start-phone);
+			padding-bottom: 170px;
+		}
+
+		.project-type01 {
+			padding-bottom: 250px;
+		}
+
+		.project-snack-safari {
+			--start-phone: 230px;
+		}
+
+		/* Keep the shapes of the edges instead of squeezing them */
+		.backdrop {
+			top: 84px;
+			height: calc(100% - 84px);
+			object-fit: cover;
+		}
+
+		.top,
+		.pictures {
+			gap: 32px;
+		}
+
+		.pictures {
+			margin-top: 40px;
+		}
+
+		h1 {
+			font-size: min(18vw, 150px);
+		}
+
+		.info {
+			flex-direction: column;
+			gap: 40px;
+		}
+
+		.text {
+			gap: 18px;
+			width: 100%;
+			max-width: 36em;
+		}
+
+		dl {
+			gap: 16px;
+			margin-top: 8px;
+			padding: 24px;
+			border-radius: 22px;
+		}
+
+		.art,
+		.project-type01 .art {
+			height: auto;
+		}
+
+		.art img {
+			width: min(100%, 460px);
+			margin: 0 auto;
+		}
+
+		.row {
+			flex-direction: column;
+			gap: 20px;
+		}
+
+		.row img {
+			flex: none;
+			width: 100%;
+			border-radius: 16px;
+		}
+
+		/* The three phone screens of TYPE01 stay next to each other */
+		.project-type01 .row:last-child {
+			flex-direction: row;
+			gap: 10px;
+		}
+
+		.project-type01 .row:last-child img {
+			flex: 1 1 0;
+			width: 0;
+			border-radius: 10px;
+		}
+
+		.top:has(.moon-scene) {
+			margin-top: calc(84px - var(--start-phone));
+			padding-top: calc(var(--start-phone) - 84px);
+		}
+
+		.on-moon {
+			margin-top: 0;
+			margin-bottom: -170px;
+			padding-block: calc(32px + 15.7%) 150px;
+		}
+
+		.decoration {
+			top: var(--phone-top);
+		}
+
+		.hide-on-phone {
+			display: none;
+		}
+
+		.cards {
+			flex-direction: column;
+			align-items: center;
+			gap: 24px;
+			padding-block: 48px 80px;
+		}
+	}
+</style>

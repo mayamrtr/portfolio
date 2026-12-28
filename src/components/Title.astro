@@ -1,0 +1,36 @@
+---
+// The big two-line titles: a light italic line and a bold line that jumps in.
+// `offset` is how far the bold line moves to the right (in em).
+const { as: Tag = 'h2', first, second, offset = 0.5, class: className, ...rest } = Astro.props;
+// `rest` lets the page that uses this title style it
+---
+
+<Tag {...rest} class:list={['title', className]} style={`--offset: ${offset}em`}>
+	<span class="first">{first}</span>{' '}<span class="second">{second}</span>
+</Tag>
+
+<style>
+	.title {
+		font-family: var(--serif);
+		font-weight: 700;
+		line-height: 0.9;
+		letter-spacing: -0.07em;
+	}
+
+	span {
+		display: block;
+		width: fit-content;
+	}
+
+	.first {
+		font-style: italic;
+		font-weight: 300;
+	}
+
+	.second {
+		margin-top: -0.1em;
+		margin-left: var(--offset);
+		/* A line break in the text is a line break on the page */
+		white-space: pre-line;
+	}
+</style>

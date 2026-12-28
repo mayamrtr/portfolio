@@ -1,0 +1,39 @@
+---
+import { link } from '../utils/link.js';
+---
+
+<section class="construction on-light">
+	<h1>Under construction...</h1>
+	<a class="button" href={link()}>Back to Homepage</a>
+</section>
+
+<style>
+	.construction {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: calc(55 * var(--px));
+		padding: calc(352 * var(--px)) var(--gutter) calc(262 * var(--px));
+		text-align: center;
+	}
+
+	h1 {
+		max-width: calc(894 * var(--px));
+		/* The letters take over the colours of the glow behind them */
+		mix-blend-mode: luminosity;
+		font: italic 300 calc(180 * var(--px)) / 0.86 var(--serif);
+		letter-spacing: -0.07em;
+	}
+
+	@media (max-width: 900px) {
+		.construction {
+			gap: 40px;
+			padding-block: 200px 160px;
+		}
+
+		h1 {
+			max-width: none;
+			font-size: min(16vw, 120px);
+		}
+	}
+</style>

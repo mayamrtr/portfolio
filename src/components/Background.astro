@@ -1,0 +1,66 @@
+---
+// The thin pink grid and the soft pink and yellow glow behind every page.
+// `blob` moves the glow: "home", "work" (mirrored) or "page".
+import blobImage from '../assets/blob.webp';
+
+const { blob = 'page' } = Astro.props;
+---
+
+<div class="background" aria-hidden="true">
+	<img class={`blob blob-${blob}`} src={blobImage.src} width={blobImage.width} height={blobImage.height} alt="" />
+</div>
+
+<style>
+	.background {
+		position: absolute;
+		inset: 0;
+		overflow: hidden;
+		/* Two sets of lines, one across and one down, make the grid */
+		--line: rgb(255 29 143 / 0.1) 0 1px, transparent 1px 100%;
+		background-image: linear-gradient(var(--line)), linear-gradient(90deg, var(--line));
+		/* Whole pixels, otherwise some lines disappear */
+		--square: round(109.5 * var(--px), 1px);
+		background-size: var(--square) var(--square);
+		background-position: round(32 * var(--px), 1px) round(70 * var(--px), 1px);
+	}
+
+	/* --x and --y are the centre of the glow, measured in Figma */
+	.blob {
+		position: absolute;
+		left: calc(var(--x) * var(--px));
+		top: calc(var(--y) * var(--px));
+		width: calc(2027 * var(--px));
+		height: auto;
+		transform: translate(-50%, -50%) rotate(var(--turn));
+	}
+
+	.blob-page {
+		--x: 740;
+		--y: 512;
+		--turn: 147.55deg;
+	}
+
+	.blob-construction {
+		--x: 740;
+		--y: 662;
+		--turn: 147.55deg;
+	}
+
+	.blob-home {
+		--x: 811;
+		--y: 671;
+		--turn: 147.55deg;
+	}
+
+	.blob-work {
+		--x: 842;
+		--y: 293;
+		--turn: -32.45deg;
+	}
+
+	@media (max-width: 900px) {
+		.blob {
+			--x: 350;
+		}
+	}
+</style>
