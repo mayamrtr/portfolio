@@ -1,0 +1,157 @@
+/* ---------- Design tokens ---------- */
+:root {
+	--bee: #ffae00;
+	--marine: #002f5e;
+	--marine-dark: #001d39;
+	--pink: #ff1d8f;
+	--frost: #eeedff;
+
+	--serif: 'Averia Serif Libre', Georgia, serif;
+	--mono: 'Overpass Mono', ui-monospace, monospace;
+
+	/*
+	 * The Figma frames are 1440 wide. --px is "one Figma pixel":
+	 * calc(70 * var(--px)) is 70px on a 1440 screen and grows or
+	 * shrinks with the window, so the layout keeps its proportions.
+	 */
+	--px: min(100vw / 1440, 1.3px);
+	--gutter: max(70 * var(--px), 50vw - 650 * var(--px));
+
+	/*
+	 * Text sizes: change them here and they change on the whole site.
+	 * clamp(smallest, size on a 1440 screen, biggest). 1rem is 16px.
+	 */
+	--text-body: clamp(1rem, 17 * var(--px), 1.25rem);
+	--text-button: clamp(1rem, 16 * var(--px), 1.15rem); /* buttons and menu */
+	--text-facts: clamp(0.9375rem, 15 * var(--px), 1.1rem); /* the blue What / My role box */
+	--text-small: clamp(0.875rem, 14 * var(--px), 1rem); /* small labels and chips */
+	--text-label: clamp(1.1rem, 20 * var(--px), 1.5rem); /* "Some things I made" */
+	--text-subtitle: clamp(1.4rem, 32 * var(--px), 2.5rem);
+
+	/* All big titles at once: 1 is the size in Figma, 0.78 is 78% of it */
+	--title-scale: 0.78;
+}
+
+/* Phones and small tablets: smaller spacing, everything in one column. */
+@media (max-width: 900px) {
+	:root {
+		--px: min(100vw / 700, 1px);
+		--gutter: clamp(20px, 6vw, 48px);
+		--title-scale: 0.9;
+	}
+}
+
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html {
+	-webkit-text-size-adjust: 100%;
+	text-size-adjust: 100%;
+}
+
+body {
+	/* The background layer measures itself against this: the whole page, not just the window */
+	position: relative;
+	margin: 0;
+	overflow-x: clip;
+	background: var(--frost);
+	color: var(--marine);
+	font-family: var(--mono);
+	font-size: var(--text-body);
+	line-height: 1.5;
+	letter-spacing: -0.04em;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+p,
+dl,
+dd,
+ul {
+	margin: 0;
+	padding: 0;
+}
+
+ul {
+	list-style: none;
+}
+
+img {
+	display: block;
+	max-width: none;
+}
+
+a {
+	color: inherit;
+}
+
+:focus-visible {
+	outline: 3px solid var(--pink);
+	outline-offset: 4px;
+}
+
+/* Pink focus rings disappear on pink, so use dark blue there. */
+.contact :focus-visible,
+.cta :focus-visible {
+	outline-color: var(--marine);
+}
+
+/* ---------- Button ---------- */
+.button {
+	display: inline-block;
+	padding: calc(10 * var(--px)) calc(20 * var(--px));
+	border-radius: 100px;
+	background: var(--bee);
+	color: var(--marine-dark);
+	font-weight: 700;
+	font-size: var(--text-button);
+	line-height: 1.28;
+	letter-spacing: 0;
+	text-decoration: none;
+	white-space: nowrap;
+	transition:
+		background-color 0.2s,
+		color 0.2s;
+}
+
+/* Hover: see-through yellow glass. The text is light on dark backgrounds... */
+.button:hover {
+	background: rgb(255 174 0 / 0.2);
+	box-shadow: inset 0 0 0 2px var(--bee);
+	color: var(--frost);
+	backdrop-filter: blur(4px);
+}
+
+/* ...and stays dark on light ones, otherwise you cannot read it. */
+.on-light .button:hover {
+	color: var(--marine);
+}
+
+@media (max-width: 900px) {
+	.button {
+		padding: 12px 20px;
+	}
+}
+
+/* ---------- Helpers ---------- */
+.visually-hidden {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	* {
+		transition: none !important;
+	}
+}

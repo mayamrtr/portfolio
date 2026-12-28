@@ -1,0 +1,172 @@
+---
+import logo from '../assets/logo.svg';
+import { link } from '../utils/link.js';
+import { email } from '../data/contact.js';
+
+const items = [
+	{ label: 'Home', href: link() },
+	{ label: 'My work', href: link('my-work/') },
+	{ label: 'About me', href: link('about/') },
+];
+---
+
+<header class="nav on-light">
+	<a class="logo" href={link()} aria-label="Maya Mortier, home">
+		<img src={logo.src} width="54" height="62" alt="" />
+	</a>
+
+	{/* This button only shows on small screens */}
+	<button class="menu-button" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+
+	<nav id="menu" class="menu" aria-label="Main">
+		<ul>
+			{
+				items.map((item) => (
+					<li>
+						<a href={item.href} aria-current={Astro.url.pathname === item.href ? 'page' : undefined}>
+							{item.label}
+						</a>
+					</li>
+				))
+			}
+		</ul>
+		<a class="button" href={`mailto:${email}`}>Contact Me</a>
+	</nav>
+</header>
+
+<script>
+	const button = document.querySelector<HTMLButtonElement>('.menu-button')!;
+	const header = document.querySelector('.nav')!;
+
+	function setMenu(open: boolean) {
+		button.setAttribute('aria-expanded', String(open));
+		button.textContent = open ? 'Close' : 'Menu';
+		header.classList.toggle('is-open', open);
+	}
+
+	button.addEventListener('click', () => {
+		setMenu(button.getAttribute('aria-expanded') !== 'true');
+	});
+
+	document.addEventListener('keydown', (event) => {
+		if (event.key === 'Escape' && header.classList.contains('is-open')) {
+			setMenu(false);
+			button.focus();
+		}
+	});
+</script>
+
+<style>
+	.nav {
+		position: fixed;
+		z-index: 10;
+		top: calc(30 * var(--px));
+		left: var(--gutter);
+		right: var(--gutter);
+		display: flex;
+		align-items: center;
+		padding: calc(10 * var(--px)) calc(30 * var(--px));
+		border-radius: calc(30 * var(--px));
+		background: rgb(238 237 255 / 0.75);
+		backdrop-filter: blur(10px);
+	}
+
+	.logo img {
+		width: auto;
+		height: calc(48 * var(--px));
+	}
+
+	.menu {
+		flex: 1;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		margin-left: calc(90 * var(--px));
+	}
+
+	ul {
+		display: flex;
+		gap: calc(189 * var(--px));
+	}
+
+	li a {
+		display: block;
+		padding: calc(9 * var(--px)) calc(19 * var(--px));
+		border: 1px solid transparent;
+		border-radius: 40px;
+		font-size: var(--text-button);
+		font-weight: 500;
+		line-height: 1.28;
+		letter-spacing: 0;
+		text-decoration: none;
+		transition: border-color 0.2s;
+	}
+
+	li a:hover {
+		border-color: var(--marine);
+	}
+
+	/* The page you are on */
+	li a[aria-current] {
+		border-color: var(--pink);
+		color: var(--pink);
+	}
+
+	.menu-button {
+		display: none;
+	}
+
+	@media (max-width: 900px) {
+		.nav {
+			top: 12px;
+			left: 12px;
+			right: 12px;
+			flex-wrap: wrap;
+			justify-content: space-between;
+			padding: 8px 10px 8px 16px;
+			border-radius: 22px;
+			background: rgb(238 237 255 / 0.85);
+		}
+
+		.logo img {
+			height: 40px;
+		}
+
+		.menu-button {
+			display: block;
+			min-height: 44px;
+			padding: 0 20px;
+			border: 0;
+			border-radius: 100px;
+			background: var(--bee);
+			color: var(--marine-dark);
+			font: 700 var(--text-button) var(--mono);
+			cursor: pointer;
+		}
+
+		.menu {
+			display: none;
+			flex: 1 0 100%;
+			flex-direction: column;
+			align-items: flex-start;
+			gap: 16px;
+			margin: 0;
+			padding: 16px 0 12px;
+		}
+
+		.is-open .menu {
+			display: flex;
+		}
+
+		ul {
+			flex-direction: column;
+			gap: 6px;
+			margin-left: -14px;
+		}
+
+		li a {
+			padding: 10px 14px;
+			font-size: 1.1rem;
+		}
+	}
+</style>

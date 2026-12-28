@@ -1,0 +1,181 @@
+---
+// The pink internship card on the homepage.
+// Opens when you point at it, tap it, or press Enter on it.
+import { email } from '../data/contact.js';
+---
+
+<div class="intern">
+	<div class="card">
+		<button type="button" aria-expanded="false" aria-controls="intern-more">
+			<span class="dot"></span>
+			<span>
+				<strong>LOOKING FOR AN INTERNSHIP</strong>
+				<span class="place">
+					<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+						<path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.500a2.500 2.500 0 0 1 0 5Z"></path>
+					</svg>
+					Anywhere in the world
+				</span>
+			</span>
+		</button>
+		<div class="more" id="intern-more">
+			<div>
+				<p>
+					I'm looking for a UI/UX and visual design internship from February to June 2028, anywhere in the world. Does your
+					company take interns, or do you know one that does? Send me an email!
+				</p>
+				<a class="button" href={`mailto:${email}`}>Send me an email</a>
+			</div>
+		</div>
+	</div>
+</div>
+
+<script>
+	const card = document.querySelector<HTMLElement>('.intern .card')!;
+	const button = card.querySelector('button')!;
+
+	function setOpen(open: boolean) {
+		card.classList.toggle('is-open', open);
+		button.setAttribute('aria-expanded', String(open));
+	}
+
+	// A mouse opens the card by pointing at it. Touch and keyboard use the click below.
+	let openedByMouse = false;
+
+	card.addEventListener('pointerenter', (event) => {
+		if (event.pointerType !== 'mouse') return;
+		openedByMouse = true;
+		setOpen(true);
+	});
+
+	card.addEventListener('pointerleave', (event) => {
+		if (event.pointerType !== 'mouse') return;
+		openedByMouse = false;
+		setOpen(false);
+	});
+
+	button.addEventListener('click', () => {
+		if (!openedByMouse) setOpen(!card.classList.contains('is-open'));
+	});
+</script>
+
+<style>
+	/* Keeps the space of the closed card, so nothing moves when it opens */
+	.intern {
+		position: relative;
+		z-index: 1;
+		width: calc(400 * var(--px));
+		height: calc(72 * var(--px));
+	}
+
+	.card {
+		position: absolute;
+		top: 0;
+		left: 0;
+		width: 100%;
+		border-radius: calc(30 * var(--px));
+		background: var(--pink);
+		color: var(--marine);
+	}
+
+	button {
+		display: flex;
+		align-items: center;
+		gap: calc(24 * var(--px));
+		width: 100%;
+		min-height: calc(72 * var(--px));
+		padding: calc(10 * var(--px)) calc(24 * var(--px));
+		border: 0;
+		border-radius: inherit;
+		background: none;
+		color: inherit;
+		font: inherit;
+		font-size: var(--text-button);
+		line-height: 1.25;
+		text-align: left;
+		letter-spacing: 0;
+		cursor: pointer;
+	}
+
+	.dot {
+		flex: none;
+		width: calc(12 * var(--px));
+		height: calc(12 * var(--px));
+		border-radius: 50%;
+		background: var(--marine);
+	}
+
+	strong {
+		display: block;
+		white-space: nowrap;
+	}
+
+	.place {
+		display: flex;
+		align-items: center;
+		gap: calc(12 * var(--px));
+		color: #fff;
+		font-size: var(--text-small);
+	}
+
+	/* From 0fr to 1fr: the height grows smoothly to fit the text */
+	.more {
+		display: grid;
+		grid-template-rows: 0fr;
+		visibility: hidden;
+		transition:
+			grid-template-rows 0.3s,
+			visibility 0.3s;
+	}
+
+	.is-open .more {
+		grid-template-rows: 1fr;
+		visibility: visible;
+	}
+
+	.more > div {
+		overflow: hidden;
+		padding: 0 calc(24 * var(--px));
+	}
+
+	.more p {
+		color: var(--marine-dark);
+		font-size: var(--text-facts);
+	}
+
+	.more .button {
+		margin: calc(18 * var(--px)) 0 calc(24 * var(--px));
+	}
+
+	.more .button:hover {
+		background: rgb(0 29 57 / 0.85);
+	}
+
+	@media (max-width: 900px) {
+		.intern {
+			width: min(100%, 440px);
+			height: auto;
+		}
+
+		.card {
+			position: static;
+			border-radius: 22px;
+		}
+
+		button {
+			gap: 12px;
+			min-height: 72px;
+			padding: 12px 16px;
+			font-size: min(1rem, 4.4vw);
+		}
+
+		.dot {
+			width: 12px;
+			height: 12px;
+		}
+
+		.more > div {
+			padding: 0 16px;
+		}
+	}
+</style>

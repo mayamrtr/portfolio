@@ -1,0 +1,74 @@
+---
+// Every page uses this layout: head, menu, the page itself and the contact block.
+import '@fontsource/averia-serif-libre/latin-300-italic.css';
+import '@fontsource/averia-serif-libre/latin-700.css';
+import '@fontsource/overpass-mono/latin-300.css';
+import '@fontsource/overpass-mono/latin-400.css';
+import '@fontsource/overpass-mono/latin-500.css';
+import '@fontsource/overpass-mono/latin-700.css';
+import '../styles/global.css';
+import Nav from '../components/Nav.astro';
+import Background from '../components/Background.astro';
+import Contact from '../components/Contact.astro';
+import { link } from '../utils/link.js';
+
+const { title, description, blob, noindex = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const shareImage = new URL(link('share.jpg'), Astro.site);
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>{title}</title>
+		<meta name="description" content={description} />
+		{noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+
+		<link rel="icon" type="image/svg+xml" href={link('favicon.svg')} />
+		<link rel="icon" sizes="48x48" href={link('favicon.ico')} />
+		<link rel="apple-touch-icon" href={link('apple-touch-icon.png')} />
+		<meta name="theme-color" content="#eeedff" />
+
+		{/* What people see when you share the link on LinkedIn or WhatsApp */}
+		<meta property="og:type" content="website" />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:url" content={canonical} />
+		<meta property="og:image" content={shareImage} />
+		<meta name="twitter:card" content="summary_large_image" />
+	</head>
+	<body>
+		<a class="skip-link" href="#content">Skip to content</a>
+		<Nav />
+		<Background blob={blob} />
+		<main id="content">
+			<slot />
+		</main>
+		<Contact />
+	</body>
+</html>
+
+<style>
+	main {
+		position: relative;
+	}
+
+	/* Only visible when you reach it with the Tab key */
+	.skip-link {
+		position: fixed;
+		z-index: 20;
+		top: 8px;
+		left: 8px;
+		padding: 10px 16px;
+		border-radius: 8px;
+		background: var(--marine);
+		color: var(--frost);
+		transform: translateY(-200%);
+	}
+
+	.skip-link:focus {
+		transform: none;
+	}
+</style>

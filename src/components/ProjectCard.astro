@@ -1,0 +1,73 @@
+---
+// The "Last project" and "Next project" cards under a project page.
+import { link } from '../utils/link.js';
+
+const { project, label } = Astro.props;
+const [first, second] = project.title;
+---
+
+<a class="card" href={link(`my-work/${project.slug}/`)} style={{ '--size': project.cardTitleSize ?? 110 }}>
+	<span class="label">{label}</span>
+	<span class="first">{first}</span>{' '}
+	<span class="second">{second.replace('\n', ' ')}</span>
+</a>
+
+<style>
+	.card {
+		--unit: calc(0.8 * var(--px));
+		position: relative;
+		display: block;
+		width: calc(468 * var(--unit));
+		height: calc(275 * var(--unit));
+		padding: calc(20 * var(--unit));
+		border-radius: calc(30 * var(--unit));
+		box-shadow: inset 0 0 0 1px var(--pink);
+		font-family: var(--serif);
+		font-size: calc(var(--size) * var(--unit));
+		line-height: 0.9;
+		letter-spacing: -0.07em;
+		text-decoration: none;
+		transition: box-shadow 0.2s;
+	}
+
+	.card:hover {
+		box-shadow: inset 0 0 0 7px var(--pink);
+	}
+
+	.card:active {
+		background: var(--pink);
+	}
+
+	.card:active .label {
+		color: var(--frost);
+	}
+
+	span {
+		display: block;
+	}
+
+	.label {
+		color: var(--pink);
+		font: 700 var(--text-label) / 1.45 var(--mono);
+		letter-spacing: -0.04em;
+	}
+
+	.first {
+		font-style: italic;
+		font-weight: 300;
+	}
+
+	.second {
+		position: absolute;
+		top: calc(155 * var(--unit));
+		right: calc(24 * var(--unit));
+		font-weight: 700;
+	}
+
+	@media (max-width: 900px) {
+		/* The card fills the column: 468 units fit exactly in it */
+		.card {
+			--unit: min((100vw - 2 * var(--gutter)) / 468, 0.8px);
+		}
+	}
+</style>
